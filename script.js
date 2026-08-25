@@ -1,8 +1,8 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyPXBrGd1XLV-EOMiapYW5LdIHgOi52l1Oif1uf2AFB_zpX9ZFQxZGoaSHtT7hu3D9_sw/exec"
 
-const REQUIRED_LAT = 21.396265;
-const REQUIRED_LON = 81.892611;
-const ALLOWED_RADIUS = 100;
+const REQUIRED_LAT = 21.3962291;
+const REQUIRED_LON = 81.8925763;
+const ALLOWED_RADIUS = 200;
 function getDistance(lat1, lon1, lat2, lon2){
     const R = 6371000;
 
@@ -43,7 +43,7 @@ document.getElementById("myForm").addEventListener("submit", function(e){
             const status = 
             distance <= ALLOWED_RADIUS
             ?"Inside"
-            :"Inside"
+            :"Outside"
 
 
 const data = {
