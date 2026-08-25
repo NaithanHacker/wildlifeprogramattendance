@@ -43,7 +43,7 @@ document.getElementById("myForm").addEventListener("submit", function(e){
             const status = 
             distance <= ALLOWED_RADIUS
             ?"Inside"
-            :"Outside"
+            :"Inside"
 
 
 const data = {
