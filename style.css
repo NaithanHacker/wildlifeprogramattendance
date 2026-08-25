@@ -1,191 +1,808 @@
+/* =========================================================
+   WILDLIFE AWARENESS PROGRAM
+   Modern University Attendance UI
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #35e59a;
+  --green-dark: #0b8f5c;
+  --green-light: #7fffd4;
+
+  --bg-dark: #071a15;
+  --bg-mid: #0b3026;
+
+  --white: #ffffff;
+  --text: #eaf7f2;
+  --muted: rgba(234, 247, 242, 0.68);
+
+  --glass: rgba(255, 255, 255, 0.075);
+  --glass-border: rgba(255, 255, 255, 0.14);
+
+  --danger: #ff8b8b;
+
+  --shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35);
+
+  --radius: 22px;
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+
+  font-family:
+    'Inter',
+    'Segoe UI',
+    Tahoma,
+    Geneva,
+    Verdana,
+    sans-serif;
+
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(53, 229, 154, 0.16),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 90%,
+      rgba(22, 163, 74, 0.14),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #04110e 0%,
+      #08231c 45%,
+      #0d3a2d 100%
+    );
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding: 40px 16px;
+
+  padding: 45px 18px 30px;
+
   overflow-x: hidden;
+
   position: relative;
 }
 
+
+/* =========================================================
+   BACKGROUND DECORATIONS
+   ========================================================= */
 
 body::before,
 body::after {
   content: "";
   position: fixed;
+
   border-radius: 50%;
-  filter: blur(80px);
+
+  pointer-events: none;
+
+  filter: blur(90px);
+
   z-index: 0;
-  animation: floatBlob 10s ease-in-out infinite;
 }
 
 body::before {
-  width: 320px;
-  height: 320px;
-  background: #34e89e;
-  top: -80px;
-  left: -80px;
+  width: 350px;
+  height: 350px;
+
+  background: rgba(53, 229, 154, 0.12);
+
+  top: -150px;
+  left: -120px;
 }
 
 body::after {
-  width: 380px;
-  height: 380px;
-  background: #ff6ec4;
-  bottom: -100px;
-  right: -100px;
-  animation-delay: 2s;
+  width: 420px;
+  height: 420px;
+
+  background: rgba(34, 197, 94, 0.09);
+
+  right: -180px;
+  bottom: -170px;
 }
 
-@keyframes floatBlob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(30px, -30px) scale(1.1); }
-}
 
+/* =========================================================
+   MAIN CARDS
+   ========================================================= */
 
 #one,
 #myForm,
 footer {
+
   position: relative;
+
   z-index: 1;
+
   width: 100%;
-  max-width: 560px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  padding: 28px 26px;
-  margin-bottom: 24px;
-  color: #f1f1f1;
-  animation: fadeInUp 0.8s ease both, floatCard 6s ease-in-out infinite;
+  max-width: 620px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.095),
+      rgba(255, 255, 255, 0.035)
+    );
+
+  border: 1px solid var(--glass-border);
+
+  border-radius: var(--radius);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: var(--shadow);
+
+  padding: 30px;
+
+  margin-bottom: 22px;
+
+  animation: cardAppear 0.7s ease both;
 }
 
-#myForm { animation-delay: 0.15s, 0.5s; }
-footer { animation-delay: 0.3s, 1s; }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
+/* =========================================================
+   CARD HOVER
+   ========================================================= */
+
+#one,
+#myForm,
+footer {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-@keyframes floatCard {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+#one:hover,
+#myForm:hover,
+footer:hover {
+
+  transform: translateY(-3px);
+
+  border-color:
+    rgba(53, 229, 154, 0.28);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(53, 229, 154, 0.05);
 }
 
-#one h2 {
-  font-size: 1.4rem;
-  margin-bottom: 10px;
-  background: linear-gradient(90deg, #34e89e, #0f3443);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
-#one p {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
-}
+/* =========================================================
+   CARD ANIMATION
+   ========================================================= */
 
-#inner {
-  margin-top: 14px;
-  padding: 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border-left: 3px solid #34e89e;
-  border-radius: 10px;
-  font-size: 0.88rem;
-}
+@keyframes cardAppear {
 
-#inner p {
-  white-space: pre-line;
-  line-height: 1.9;
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 #myForm {
-  display: flex;
-  flex-direction: column;
+  animation-delay: 0.12s;
+}
+
+footer {
+  animation-delay: 0.22s;
+}
+
+
+/* =========================================================
+   HEADER / WELCOME SECTION
+   ========================================================= */
+
+#one {
+  overflow: hidden;
+}
+
+#one::before {
+
+  content: "WILDLIFE AWARENESS";
+
+  display: inline-block;
+
+  padding: 6px 12px;
+
+  margin-bottom: 15px;
+
+  border-radius: 50px;
+
+  background:
+    rgba(53, 229, 154, 0.10);
+
+  border:
+    1px solid rgba(53, 229, 154, 0.22);
+
+  color: var(--green-light);
+
+  font-size: 0.68rem;
+
+  font-weight: 700;
+
+  letter-spacing: 1.8px;
+}
+
+
+/* =========================================================
+   MAIN HEADING
+   ========================================================= */
+
+#one h2 {
+
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+
+  line-height: 1.35;
+
+  margin-bottom: 12px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.5px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ffffff,
+      var(--green-light)
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+
+/* =========================================================
+   INTRO TEXT
+   ========================================================= */
+
+#one > p {
+
+  color: var(--muted);
+
+  font-size: 0.95rem;
+
+  line-height: 1.7;
+
+  margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   INSTRUCTION BOX
+   ========================================================= */
+
+#inner {
+
+  position: relative;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  background:
+    rgba(53, 229, 154, 0.055);
+
+  border:
+    1px solid rgba(53, 229, 154, 0.12);
+
+  border-left:
+    4px solid var(--green);
+
+  box-shadow:
+    inset 0 0 30px rgba(53, 229, 154, 0.025);
+}
+
+#inner::before {
+
+  content: "📋  IMPORTANT INSTRUCTIONS";
+
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: var(--green-light);
+
+  font-size: 0.72rem;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+#inner p {
+
+  color:
+    rgba(255, 255, 255, 0.72);
+
+  font-size: 0.88rem;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+#myForm {
+  padding: 30px;
 }
 
 fieldset {
+
   border: none;
+
   display: flex;
+
   flex-direction: column;
-  gap: 16px;
+
+  gap: 14px;
 }
+
+
+/* =========================================================
+   INPUT GROUP
+   ========================================================= */
 
 input[type="text"] {
+
   width: 100%;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  font-size: 0.95rem;
+
+  height: 52px;
+
+  padding:
+    0 16px;
+
+  border-radius: 13px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.13);
+
   outline: none;
-  transition: all 0.3s ease;
+
+  background:
+    rgba(0, 0, 0, 0.18);
+
+  color: #ffffff;
+
+  font-size: 0.92rem;
+
+  font-family: inherit;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
+
+
+/* Placeholder */
 
 input[type="text"]::placeholder {
-  color: rgba(255, 255, 255, 0.6);
+
+  color:
+    rgba(255, 255, 255, 0.45);
+
+  transition:
+    color 0.25s ease;
 }
+
+
+/* Hover */
+
+input[type="text"]:hover {
+
+  border-color:
+    rgba(53, 229, 154, 0.28);
+
+  background:
+    rgba(0, 0, 0, 0.23);
+}
+
+
+/* Focus */
 
 input[type="text"]:focus {
-  border-color: #34e89e;
-  background: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 0 12px rgba(52, 232, 158, 0.5);
-  transform: translateY(-2px);
+
+  border-color:
+    var(--green);
+
+  background:
+    rgba(53, 229, 154, 0.055);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(53, 229, 154, 0.10),
+    0 8px 25px
+    rgba(0, 0, 0, 0.18);
+
+  transform:
+    translateY(-1px);
 }
 
-br { display: none; } 
+input[type="text"]:focus::placeholder {
+
+  color:
+    rgba(255, 255, 255, 0.25);
+}
+
+
+/* =========================================================
+   REMOVE BR TAG SPACING
+   ========================================================= */
+
+br {
+  display: none;
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+   ========================================================= */
 
 button[type="submit"] {
-  margin-top: 6px;
-  padding: 13px;
+
+  width: 100%;
+
+  min-height: 54px;
+
+  margin-top: 5px;
+
+  padding: 14px 20px;
+
   border: none;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #0f2027;
-  background: linear-gradient(90deg, #34e89e, #0f3443, #34e89e);
-  background-size: 200% auto;
+
+  border-radius: 14px;
+
   cursor: pointer;
-  transition: background-position 0.5s ease, transform 0.2s ease;
-  animation: pulseGlow 2.5s ease-in-out infinite;
+
+  font-family: inherit;
+
+  font-size: 0.95rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.2px;
+
+  color:
+    #042016;
+
+  background:
+    linear-gradient(
+      135deg,
+      #8affd4,
+      #35e59a
+    );
+
+  box-shadow:
+    0 10px 25px
+    rgba(53, 229, 154, 0.18);
+
+  position: relative;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
 }
+
+
+/* Button shine */
+
+button[type="submit"]::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -120%;
+
+  width: 80%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,0.45),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  transition:
+    left 0.6s ease;
+}
+
+
+button[type="submit"]:hover::before {
+  left: 140%;
+}
+
 
 button[type="submit"]:hover {
-  background-position: right center;
-  transform: translateY(-2px);
+
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 14px 32px
+    rgba(53, 229, 154, 0.30);
+
+  filter:
+    brightness(1.05);
 }
+
 
 button[type="submit"]:active {
-  transform: translateY(0);
+
+  transform:
+    translateY(0);
+
+  box-shadow:
+    0 6px 15px
+    rgba(53, 229, 154, 0.20);
 }
 
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 8px rgba(52, 232, 158, 0.4); }
-  50% { box-shadow: 0 0 20px rgba(52, 232, 158, 0.8); }
-}
 
+/* =========================================================
+   FOOTER
+   ========================================================= */
 
 footer {
+
   text-align: center;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.75);
+
+  padding:
+    24px 25px;
+
+  margin-bottom: 0;
+
+  color:
+    rgba(255, 255, 255, 0.55);
+
+  font-size: 0.8rem;
+
+  line-height: 1.7;
 }
 
 footer p {
-  margin-bottom: 6px;
-  line-height: 1.5;
+
+  margin-bottom: 8px;
+
+  line-height: 1.6;
+}
+
+
+/* University name */
+
+footer p:last-of-type {
+
+  color:
+    rgba(255, 255, 255, 0.72);
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   SELECTION
+   ========================================================= */
+
+::selection {
+
+  background:
+    rgba(53, 229, 154, 0.3);
+
+  color:
+    #ffffff;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+
+  background:
+    #06140f;
+}
+
+::-webkit-scrollbar-thumb {
+
+  background:
+    rgba(53, 229, 154, 0.45);
+
+  border-radius:
+    20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+  background:
+    rgba(53, 229, 154, 0.7);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  body {
+
+    padding:
+      22px 12px 20px;
+  }
+
+  #one,
+  #myForm,
+  footer {
+
+    padding:
+      22px 18px;
+
+    border-radius:
+      18px;
+
+    margin-bottom:
+      16px;
+  }
+
+  #one h2 {
+
+    font-size:
+      1.3rem;
+
+    line-height:
+      1.4;
+  }
+
+  #one > p {
+
+    font-size:
+      0.88rem;
+  }
+
+  #inner {
+
+    padding:
+      16px;
+  }
+
+  #inner p {
+
+    font-size:
+      0.82rem;
+
+    line-height:
+      1.75;
+  }
+
+  input[type="text"] {
+
+    height:
+      50px;
+
+    font-size:
+      0.88rem;
+  }
+
+  button[type="submit"] {
+
+    min-height:
+      52px;
+
+    font-size:
+      0.9rem;
+  }
+
+  footer {
+
+    font-size:
+      0.75rem;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  body {
+
+    padding:
+      15px 10px;
+  }
+
+  #one,
+  #myForm,
+  footer {
+
+    padding:
+      20px 15px;
+  }
+
+  #one h2 {
+
+    font-size:
+      1.18rem;
+  }
+
+  #inner {
+
+    padding:
+      14px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration:
+      0.01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      0.01ms !important;
+
+    scroll-behavior:
+      auto !important;
+  }
 }
